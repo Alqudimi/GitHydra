@@ -1,14 +1,23 @@
 """Status command"""
-
 import click
-from githydra.src.ui.console import console, print_info, print_success, create_table, create_panel
+from githydra.src.ui.console import (
+    console, 
+    print_info, 
+    print_success, 
+    create_table, 
+    create_panel, 
+    print_git_status_summary,
+    create_professional_table,
+    ICONS
+)
 from githydra.src.utils.git_helper import get_repo, get_modified_files, get_untracked_files, get_staged_files
 from githydra.src.logger import log_command
 
 @click.command('status')
 @click.option('--short', '-s', is_flag=True, help='Show short format')
-def status_cmd(short):
-    """Show the working tree status"""
+@click.option('--summary', '-sum', is_flag=True, help='Show only summary table')
+def status_cmd(short, summary):
+    """Show the working tree status with beautiful UI"""
     repo = get_repo()
     if not repo:
         return
@@ -23,6 +32,12 @@ def status_cmd(short):
         modified = get_modified_files(repo)
         untracked = get_untracked_files(repo)
         
+        # If summary flag is set, only show the summary table
+        if summary:
+            print_git_status_summary(len(staged), len(modified), len(untracked))
+            log_command('status', True)
+            return
+
         if short:
             if staged:
                 for f in staged:
@@ -34,30 +49,36 @@ def status_cmd(short):
                 for f in untracked:
                     console.print(f"[yellow]?? {f}[/yellow]")
         else:
-            panel_content = f"[bold cyan]On branch:[/bold cyan] [bold yellow]{current_branch}[/bold yellow]\n\n"
+            # Show summary at the top
+            print_git_status_summary(len(staged), len(modified), len(untracked))
             
+            # Detailed tables for each category
             if staged:
-                panel_content += "[bold green]Changes to be committed:[/bold green]\n"
-                for f in staged:
-                    panel_content += f"  [green]modified: {f}[/green]\n"
-                panel_content += "\n"
+                table = create_professional_table(
+                    f"{ICONS['success']} Changes to be committed",
+                    [("File Path", "green", "left")],
+                    [(f, ) for f in staged]
+                )
+                console.print(table)
             
             if modified:
-                panel_content += "[bold red]Changes not staged for commit:[/bold red]\n"
-                for f in modified:
-                    panel_content += f"  [red]modified: {f}[/red]\n"
-                panel_content += "\n"
-            
+                table = create_professional_table(
+                    f"{ICONS['warning']} Changes not staged for commit",
+                    [("File Path", "red", "left")],
+                    [(f, ) for f in modified]
+                )
+                console.print(table)
+                
             if untracked:
-                panel_content += "[bold yellow]Untracked files:[/bold yellow]\n"
-                for f in untracked:
-                    panel_content += f"  [yellow]{f}[/yellow]\n"
-                panel_content += "\n"
+                table = create_professional_table(
+                    f"{ICONS['info']} Untracked files",
+                    [("File Path", "yellow", "left")],
+                    [(f, ) for f in untracked]
+                )
+                console.print(table)
             
             if not staged and not modified and not untracked:
-                panel_content += "[green]Nothing to commit, working tree clean[/green]"
-            
-            console.print(create_panel(panel_content, "Repository Status"))
+                console.print(create_panel("[green]Nothing to commit, working tree clean[/green]", "Status"))
         
         log_command('status', True)
         
