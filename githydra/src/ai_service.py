@@ -1,6 +1,6 @@
 import os
 import logging
-from typing import Optional, Dict, Any
+from typing import Optional, Dict, Any, List
 from google import genai
 
 logger = logging.getLogger(__name__)
@@ -30,7 +30,7 @@ class AIService:
                 
                     
                 self.client = genai.Client(api_key=api_key)
-                self.model = "gemini-1.5-flash",
+                self.model = "gemini-1.5-flash"
                 self.enabled = True
                 logger.info("AI Service initialized with Gemini API")
             except Exception as e:
@@ -116,6 +116,29 @@ List all potential bugs with severity (high/medium/low) and description.
             return {'bugs': response.text.strip()}
         except Exception as e:
             logger.error(f"Error detecting bugs: {e}")
+            return None
+
+    def summarize_changes(self, commits: List[Dict[str, Any]]) -> Optional[str]:
+        """Summarize a list of commits using AI. Returns None if AI disabled."""
+        if not self.enabled or not commits:
+            return None
+        
+        try:
+            commit_info = "\n".join([f"- {c['sha']}: {c['message']} (by {c['author']})" for c in commits[:20]])
+            prompt = f"""Summarize the following git activity from the past week. 
+Highlight the main themes, key features added, and important fixes.
+Keep the summary professional and concise.
+
+Recent Commits:
+{commit_info}
+"""
+            response = self.client.models.generate_content(
+                model=self.model,
+                contents=prompt
+                )
+            return response.text.strip()
+        except Exception as e:
+            logger.error(f"Error summarizing changes: {e}")
             return None
 
 

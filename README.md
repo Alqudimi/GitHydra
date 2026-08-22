@@ -248,9 +248,26 @@ GitHydra stores configuration in `~/.githydra/`:
 - `aliases.yaml` - Command aliases
 - `logs/` - Operation logs by date
 
+### 🧪 Testing
+
+GitHydra includes a comprehensive test suite to ensure reliability.
+
+To run the tests, first install the test dependencies:
+```bash
+pip install pytest pytest-mock google-genai
+```
+
+Then, run the tests from the root directory:
+```bash
+export PYTHONPATH=$PYTHONPATH:.
+pytest tests/
+```
+
 ### 🤝 Contributing
 
-Contributions are welcome! Please feel free to submit issues or pull requests.
+Contributions are welcome! Please feel free to submit issues or pull requests. For major changes, please open an issue first to discuss what you would like to change.
+
+Please make sure to update tests as appropriate.
 
 ### 📄 License
 
@@ -447,6 +464,17 @@ githydra statistics activity      # تحليل النشاط
 **Name / الاسم:** Abdulaziz Alqudimi  
 **Email / البريد الإلكتروني:** eng7mi@gmail.com  
 **Repository / المستودع:** https://github.com/Alqudimi/GitHydra
+
+### 🧪 Testing / الاختبارات
+
+GitHydra includes a comprehensive test suite to ensure reliability.
+تتضمن GitHydra مجموعة اختبارات شاملة لضمان الموثوقية.
+
+To run the tests / لتشغيل الاختبارات:
+```bash
+export PYTHONPATH=$PYTHONPATH:.
+pytest tests/
+```
 
 ### 🤝 Contributing / المساهمة
 

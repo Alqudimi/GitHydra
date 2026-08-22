@@ -46,7 +46,12 @@ class CodeInsights:
             ".rs": "Rust", ".rb": "Ruby", ".php": "PHP", ".cs": "C#",
             ".swift": "Swift", ".kt": "Kotlin", ".html": "HTML",
             ".css": "CSS", ".scss": "SCSS", ".json": "JSON",
-            ".yml": "YAML", ".yaml": "YAML", ".md": "Markdown"
+            ".yml": "YAML", ".yaml": "YAML", ".md": "Markdown",
+            ".sh": "Shell", ".bash": "Shell", ".sql": "SQL",
+            ".dart": "Dart", ".vue": "Vue", ".tsx": "TypeScript",
+            ".jsx": "JavaScript", ".m": "Objective-C", ".mm": "Objective-C++",
+            ".h": "C/C++ Header", ".hpp": "C++ Header", ".lua": "Lua",
+            ".pl": "Perl", ".pm": "Perl", ".r": "R", ".scala": "Scala"
         }
         
         for root, _, files in os.walk(self.repo_path):
@@ -80,7 +85,7 @@ class CodeInsights:
                 continue
             
             for file in files:
-                if file.endswith(('.py', '.js', '.ts', '.java', '.cpp', '.c', '.go', '.rs')):
+                if file.endswith(('.py', '.js', '.ts', '.java', '.cpp', '.c', '.go', '.rs', '.rb', '.php', '.cs', '.swift', '.kt', '.sh', '.dart', '.vue', '.tsx', '.jsx')):
                     total_files += 1
                     file_path = Path(root) / file
                     
