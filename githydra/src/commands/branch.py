@@ -2,7 +2,7 @@
 
 import click
 from githydra.src.ui.console import console, print_success, print_error, create_tree
-from githydra.src.utils.git_helper import get_repo, get_branch_list
+from githydra.src.utils.git_helper import get_repo, get_branch_list, validate_branch_name
 from githydra.src.logger import log_command
 
 @click.group('branch')
@@ -55,6 +55,10 @@ def create_branch(branch_name, checkout):
     if not repo:
         return
     
+    if not validate_branch_name(branch_name):
+        print_error(f"Invalid branch name: '{branch_name}'")
+        return
+        
     try:
         new_branch = repo.create_head(branch_name)
         print_success(f"Created branch '{branch_name}'")
@@ -77,6 +81,10 @@ def switch_branch(branch_name):
     if not repo:
         return
     
+    if not validate_branch_name(branch_name):
+        print_error(f"Invalid branch name: '{branch_name}'")
+        return
+        
     try:
         repo.heads[branch_name].checkout()
         print_success(f"Switched to branch '{branch_name}'")
@@ -95,6 +103,10 @@ def delete_branch(branch_name, force):
     if not repo:
         return
     
+    if not validate_branch_name(branch_name):
+        print_error(f"Invalid branch name: '{branch_name}'")
+        return
+        
     try:
         if force:
             repo.delete_head(branch_name, force=True)
@@ -118,9 +130,18 @@ def merge_branch(branch_name, no_ff):
         return
     
     try:
+        if not validate_branch_name(branch_name):
+            print_error(f"Invalid branch name: '{branch_name}'")
+            return
+
         current = repo.active_branch.name
-        base = repo.heads[branch_name]
-        
+        # Verify branch exists before merging
+        if branch_name not in [b.name for b in repo.branches]:
+             # Check if it's a remote branch
+             if not any(branch_name in ref.name for remote in repo.remotes for ref in remote.refs):
+                print_error(f"Branch '{branch_name}' not found")
+                return
+
         repo.git.merge(branch_name, no_ff=no_ff)
         
         print_success(f"Merged '{branch_name}' into '{current}'")

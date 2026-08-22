@@ -2,7 +2,7 @@
 
 import click
 from githydra.src.ui.console import console, print_success, print_error, print_info, create_panel
-from githydra.src.utils.git_helper import get_repo
+from githydra.src.utils.git_helper import get_repo, validate_branch_name
 from githydra.src.logger import log_command
 import questionary
 
@@ -24,6 +24,14 @@ def start_rebase(upstream, interactive, onto, autosquash, autostash):
         return
     
     try:
+        if not validate_branch_name(upstream) and upstream != 'HEAD':
+             print_error(f"Invalid upstream reference: '{upstream}'")
+             return
+             
+        if onto and not validate_branch_name(onto):
+             print_error(f"Invalid onto reference: '{onto}'")
+             return
+
         args = []
         
         if interactive:
