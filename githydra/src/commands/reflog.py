@@ -2,7 +2,7 @@
 
 import click
 from githydra.src.ui.console import console, print_success, print_error, print_info, create_table
-from githydra.src.utils.git_helper import get_repo
+from githydra.src.utils.git_helper import get_repo, validate_branch_name
 from githydra.src.logger import log_command
 
 @click.group('reflog')
@@ -21,6 +21,10 @@ def show_reflog(ref, max_count, date):
         return
     
     try:
+        if not validate_branch_name(ref) and ref != 'HEAD':
+             print_error(f"Invalid reference: '{ref}'")
+             return
+             
         output = repo.git.reflog('show', ref, f'-{max_count}', f'--date={date}')
         
         if not output:
@@ -89,6 +93,12 @@ def expire_reflog(expire, all, dry_run):
         print_error(f"Failed to expire reflog: {str(e)}")
         log_command('reflog expire', False, str(e))
 
+def validate_reflog_entry(entry: str) -> bool:
+    """Validate reflog entry format like HEAD@{0} or branch@{1}"""
+    import re
+    # Matches branch@{n} or HEAD@{n} or just branch
+    return bool(re.match(r'^[\w\.\-\/]+(@\{\d+\})?$', entry))
+
 @reflog_cmd.command('delete')
 @click.argument('refs', nargs=-1, required=True)
 @click.option('--dry-run', '-n', is_flag=True, help='Show what would be deleted')
@@ -98,6 +108,12 @@ def delete_reflog(refs, dry_run):
     if not repo:
         return
     
+    # Validate each ref
+    for ref in refs:
+        if not validate_reflog_entry(ref):
+            print_error(f"Invalid reflog entry format: '{ref}'")
+            return
+
     try:
         args = ['delete']
         if dry_run:

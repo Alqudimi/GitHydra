@@ -251,18 +251,29 @@ def validate_branch_name(branch_name: str) -> bool:
     if not branch_name:
         return False
     
-    invalid_chars = ['..', '~', '^', ':', '?', '*', '[', '\\', ' ']
+    # Git branch name rules: https://git-scm.com/docs/git-check-ref-format
+    import re
     
-    for char in invalid_chars:
-        if char in branch_name:
-            return False
-    
-    if branch_name.startswith('/') or branch_name.endswith('/'):
+    # Check for invalid characters and sequences
+    if any(c in branch_name for c in [' ', '~', '^', ':', '?', '*', '[', '\\']):
+        return False
+    if '..' in branch_name or '/.' in branch_name or '//' in branch_name or '@{' in branch_name:
         return False
     
-    if branch_name.startswith('.') or branch_name.endswith('.'):
+    # Cannot end with .lock, /, or .
+    if branch_name.endswith('.lock') or branch_name.endswith('/') or branch_name.endswith('.'):
         return False
     
+    # Cannot start with / or .
+    if branch_name.startswith('/') or branch_name.startswith('.'):
+        return False
+        
+    # Use regex for more comprehensive validation
+    # This matches most valid git branch names while excluding dangerous patterns
+    pattern = r'^(?!/|.*([/.]{2,}|@{|\.lock$|/$|\.$))[^\x00-\x20\x7f~^:?*[\\]+$'
+    if not re.match(pattern, branch_name):
+        return False
+        
     return True
 
 def validate_commit_message(message: str) -> Tuple[bool, str]:

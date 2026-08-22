@@ -71,6 +71,11 @@ def list_stash():
         print_error(f"Failed to list stashes: {str(e)}")
         log_command('stash list', False, str(e))
 
+def validate_stash_index(index: str) -> bool:
+    """Validate stash index to prevent command injection"""
+    import re
+    return bool(re.match(r'^\d+$', str(index)))
+
 @stash_cmd.command('apply')
 @click.argument('index', default='0')
 def apply_stash(index):
@@ -79,6 +84,10 @@ def apply_stash(index):
     if not repo:
         return
     
+    if not validate_stash_index(index):
+        print_error(f"Invalid stash index: '{index}'")
+        return
+        
     try:
         repo.git.stash('apply', f'stash@{{{index}}}')
         print_success(f"Applied stash@{{{index}}}")
@@ -96,6 +105,10 @@ def pop_stash(index):
     if not repo:
         return
     
+    if not validate_stash_index(index):
+        print_error(f"Invalid stash index: '{index}'")
+        return
+        
     try:
         repo.git.stash('pop', f'stash@{{{index}}}')
         print_success(f"Popped stash@{{{index}}}")
@@ -113,6 +126,10 @@ def drop_stash(index):
     if not repo:
         return
     
+    if not validate_stash_index(index):
+        print_error(f"Invalid stash index: '{index}'")
+        return
+        
     try:
         repo.git.stash('drop', f'stash@{{{index}}}')
         print_success(f"Dropped stash@{{{index}}}")
