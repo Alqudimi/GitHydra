@@ -30,7 +30,7 @@ class AIService:
                 
                     
                 self.client = genai.Client(api_key=api_key)
-                self.model = "gemini-1.5-flash",
+                self.model = "gemini-1.5-flash"
                 self.enabled = True
                 logger.info("AI Service initialized with Gemini API")
             except Exception as e:
