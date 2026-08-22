@@ -1,3 +1,4 @@
+import logging
 from datetime import datetime, timedelta
 from typing import Dict, Any, List
 import git
@@ -6,6 +7,7 @@ from rich.table import Table
 from rich.panel import Panel
 from githydra.src.ai_service import ai_service
 
+logger = logging.getLogger(__name__)
 console = Console()
 
 
@@ -84,7 +86,8 @@ class WeeklyReport:
                 stats["added"] += commit_obj.stats.total["insertions"]
                 stats["deleted"] += commit_obj.stats.total["deletions"]
             return stats
-        except:
+        except Exception as e:
+            logger.error(f"Error getting lines stats: {e}")
             return {"added": 0, "deleted": 0}
     
     def display_report(self, report: Dict[str, Any]):
