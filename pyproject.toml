@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "githydra"
+version = "3.0.0"
+authors = [
+  { name="Abdulaziz Alqudimi" },
+]
+description = "A powerful Python-based command-line tool that transforms Git into an intuitive, beautiful experience."
+readme = "README.md"
+requires-python = ">=3.11"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+]
+dependencies = [
+    "click>=8.1.0",
+    "colorama>=0.4.6",
+    "gitpython>=3.1.40",
+    "pyyaml>=6.0",
+    "questionary>=2.0.0",
+    "rich>=13.7.0",
+    "PyGithub>=2.8.0",
+    "tqdm>=4.65.0",
+    "flask",
+    "google-genai>=2.19.0",
+]
+
+[project.scripts]
+githydra = "githydra.__main__:cli"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = "test_*.py"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"

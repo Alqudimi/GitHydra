@@ -1,8 +1,10 @@
 """Status command"""
-
 import click
-from githydra.src.ui.console import console, print_info, print_success, create_table, create_panel
-from githydra.src.utils.git_helper import get_repo, get_modified_files, get_untracked_files, get_staged_files
+import git
+from githydra.src.ui.console import console, create_panel
+from githydra.src.utils.git_helper import (
+    get_repo, get_modified_files, get_untracked_files, get_staged_files
+)
 from githydra.src.logger import log_command
 
 @click.command('status')
@@ -12,17 +14,17 @@ def status_cmd(short):
     repo = get_repo()
     if not repo:
         return
-    
+
     try:
         try:
             current_branch = repo.active_branch.name
-        except:
+        except (TypeError, git.GitCommandError, AttributeError):
             current_branch = 'main (no commits yet)'
-        
+
         staged = get_staged_files(repo)
         modified = get_modified_files(repo)
         untracked = get_untracked_files(repo)
-        
+
         if short:
             if staged:
                 for f in staged:
@@ -60,7 +62,6 @@ def status_cmd(short):
             console.print(create_panel(panel_content, "Repository Status"))
         
         log_command('status', True)
-        
     except Exception as e:
         console.print(f"[bold red]Error:[/bold red] {str(e)}")
         log_command('status', False, str(e))

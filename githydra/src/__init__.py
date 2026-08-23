@@ -1,1 +1,1 @@
-"""GitHydra - Git automation tool"""
+"""GitHydra source package"""
