@@ -1,7 +1,6 @@
 import os
 import logging
 from typing import Optional, Dict, Any
-from google import genai
 
 logger = logging.getLogger(__name__)
 
@@ -20,17 +19,14 @@ class AIService:
     def _initialize_client(self):
         """Initialize Gemini client if API key is available."""
         api_key = os.environ.get("GEMINI_API_KEY")
-        
         if api_key:
             try:
-                
+                # Gemini is optional; the CLI must start without its SDK
+                # when AI features are not configured.
+                from google import genai
 
-                 
-                    
-                
-                    
                 self.client = genai.Client(api_key=api_key)
-                self.model = "gemini-1.5-flash",
+                self.model = "gemini-1.5-flash"
                 self.enabled = True
                 logger.info("AI Service initialized with Gemini API")
             except Exception as e:

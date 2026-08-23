@@ -10,7 +10,7 @@ click>=8.1.0
 colorama>=0.4.6
 flask
 gitpython>=3.1.40
-google-generativeai
+google-genai
 PyGithub>=2.8.0
 pyyaml>=6.0
 questionary>=2.0.0
@@ -20,7 +20,7 @@ click
 colorama
 flask
 gitpython
-google-generativeai
+google-genai
 PyGithub
 pyyaml
 questionary
@@ -30,7 +30,7 @@ click>=8.1.0
 colorama>=0.4.6
 flask
 gitpython>=3.1.40
-google-generativeai
+google-genai
 PyGithub>=2.8.0
 pyyaml>=6.0
 questionary>=2.0.0
