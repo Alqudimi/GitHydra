@@ -42,6 +42,9 @@ setup(
     packages=find_packages(),
     include_package_data=True,
     python_requires='>=3.8',
+    extras_require={
+        'ai': ['google-genai>=1.0.0'],
+    },
     install_requires=[
         'click>=8.1.0',
         'colorama>=0.4.6',

@@ -136,6 +136,15 @@ cd githydra
 pip install -r requirements.txt
 ```
 
+#### Optional AI Features
+
+GitHydra works without an AI provider or API key. To enable Gemini-powered commands after installing the package, install the optional provider extra and set `GEMINI_API_KEY`:
+
+```bash
+pip install "githydra[ai]"
+export GEMINI_API_KEY="your-api-key"
+```
+
 ### 🎯 Usage
 
 #### Interactive Mode (Recommended)
