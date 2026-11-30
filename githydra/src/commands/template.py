@@ -3,16 +3,13 @@
 import click
 import json
 import os
-import shutil
 from pathlib import Path
 from tqdm import tqdm
 import questionary
 from githydra.src.ui.console import (
-    console, print_success, print_error, print_info, print_warning,
-    create_panel, create_table, create_professional_table,
-    show_loading_animation, print_animated_notification, ICONS
+    console, print_success, print_error, print_info, create_professional_table,
+    show_loading_animation, ICONS
 )
-from githydra.src.utils.git_helper import get_repo
 from githydra.src.logger import log_command
 
 TEMPLATES_FILE = Path(__file__).parent.parent.parent /  "templates.json"

@@ -1,7 +1,6 @@
 """Worktree management commands"""
 
 import click
-from pathlib import Path
 from githydra.src.ui.console import console, print_success, print_error, print_info, create_table, create_panel
 from githydra.src.utils.git_helper import get_repo
 from githydra.src.logger import log_command
@@ -50,7 +49,7 @@ def add_worktree(path, branch, new_branch, detach, force):
         elif branch:
             panel_content += f"[bold cyan]Branch:[/bold cyan] {branch}"
         else:
-            panel_content += f"[bold cyan]Mode:[/bold cyan] Detached HEAD"
+            panel_content += "[bold cyan]Mode:[/bold cyan] Detached HEAD"
         
         console.print(create_panel(panel_content, "Worktree Created"))
         log_command('worktree add', True, f"Added worktree at {path}")

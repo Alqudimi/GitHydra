@@ -1,7 +1,7 @@
 """Reset and revert commands"""
 
 import click
-from githydra.src.ui.console import console, print_success, print_error, print_warning
+from githydra.src.ui.console import print_success, print_error, print_warning
 from githydra.src.utils.git_helper import get_repo
 from githydra.src.logger import log_command
 import questionary
@@ -55,7 +55,7 @@ def reset_hard(commit):
     
     try:
         confirm = questionary.confirm(
-            f"WARNING: This will discard all changes. Continue?"
+            "WARNING: This will discard all changes. Continue?"
         ).ask()
         
         if not confirm:

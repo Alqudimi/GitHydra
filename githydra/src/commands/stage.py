@@ -2,8 +2,8 @@
 
 import click
 import questionary
-from githydra.src.ui.console import console, print_success, print_error, print_info, print_diff
-from githydra.src.utils.git_helper import get_repo, get_modified_files, get_untracked_files, get_staged_files
+from githydra.src.ui.console import print_success, print_error, print_info, print_diff
+from githydra.src.utils.git_helper import get_repo, get_modified_files, get_untracked_files
 from githydra.src.logger import log_command
 
 @click.group('stage')

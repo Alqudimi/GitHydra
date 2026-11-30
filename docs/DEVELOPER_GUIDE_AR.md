@@ -9,7 +9,7 @@
 ## معلومات المطور
 
 **المطور الرئيسي:** عبدالعزيز القديمي  
-**البريد الإلكتروني:** eng7mi@gmail.com  
+**البريد الإلكتروني:** abodx1234freey@gmail.com  
 **المستودع:** https://github.com/Alqudimi/GitHydra
 
 ## البنية المعمارية
@@ -502,8 +502,44 @@ githydra sync push origin feature/amazing-feature
 للأسئلة التقنية أو المساهمات:
 
 **المطور:** عبدالعزيز القديمي  
-**البريد الإلكتروني:** eng7mi@gmail.com  
+**البريد الإلكتروني:** abodx1234freey@gmail.com  
 **GitHub:** https://github.com/Alqudimi/GitHydra  
 **Issues:** https://github.com/Alqudimi/GitHydra/issues
 
 </div>
+
+---
+
+## تحديثات البنية في 3.2.0
+
+### التغليف الحديث: pyproject.toml (PEP 621)
+
+- حُذف `setup.py` القديم واستُبدل بـ `pyproject.toml` بمعيار PEP 621 الحديث.
+- تعريف الحزمة الكامل: البيانات الوصفية، الإضافات `[web]`/`[ai]`/`[dev]`،
+  نقطة الدخول، بيانات الحزمة (templates.json + ملفات الويب).
+- البناء: `python -m build` والتحقق: `twine check dist/*`.
+
+### حزمة الويب داخل الحزمة
+
+نُقلت لوحة الويب من `web/` (خارج الحزمة، لا تصل إلى PyPI!) إلى
+`githydra/web/` داخلها — والآن تُشحن في الـ wheel والـ sdist كاملة
+(templates + static + blueprints).
+
+### الاختبارات والجودة (جديد كليًا)
+
+- **`tests/`**: مجموعة pytest شاملة (أكثر من 40 اختبارًا): أوامر doctor/changelog/ignore،
+  تدفقات git الأساسية، لوحة الويب (صفحات + API + أمان المصادقة)، وتناسق التغليف.
+- **ruff**: فحص ساكن — المشروع نظيف تمامًا (صفر أخطاء، كان فيها 80 خطأ أصلحناها
+  بينها خطآن حرجان: F821 في team.py أزعما أمر `team workflow` كليًا).
+- **GitHub Actions CI** (`.github/workflows/ci.yml`): عند كل push/PR يعمل ruff
+  وpytest على Python 3.9–3.12 وبناء الحزمة.
+- **workflow النشر** (`.github/workflows/python-publish.yml`): عند دفع وسم
+  `vX.Y.Z` يبني ويرفع إلى PyPI بـ twine مع `--skip-existing` (idempotent).
+
+### كيف تُشغَّل الاختبارات محليًا
+
+```bash
+pip install -e ".[dev]"
+pytest tests/ -v
+ruff check githydra/ tests/
+```

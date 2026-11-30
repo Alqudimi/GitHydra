@@ -4,7 +4,6 @@ import click
 from githydra.src.ui.console import console, print_success, print_error, print_info, create_table, create_panel
 from githydra.src.utils.git_helper import get_repo
 from githydra.src.logger import log_command
-import questionary
 
 @click.group('submodule')
 def submodule_cmd():
@@ -183,7 +182,7 @@ def foreach_submodule(command, recursive):
         
         output = repo.git.submodule(*args)
         console.print(output)
-        print_success(f"Executed command in all submodules")
+        print_success("Executed command in all submodules")
         log_command('submodule foreach', True, f"Command: {command}")
         
     except Exception as e:

@@ -35,7 +35,7 @@ def save_stash(message, include_untracked):
             else:
                 repo.git.stash('save')
         
-        print_success(f"Changes stashed successfully")
+        print_success("Changes stashed successfully")
         log_command('stash save', True)
         
     except Exception as e:

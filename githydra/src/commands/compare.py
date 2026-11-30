@@ -1,7 +1,7 @@
 """Branch and commit comparison commands"""
 
 import click
-from githydra.src.ui.console import console, print_success, print_error, print_info, create_table, create_panel
+from githydra.src.ui.console import console, print_error, print_info, create_panel
 from githydra.src.utils.git_helper import get_repo
 from githydra.src.logger import log_command
 
@@ -55,7 +55,7 @@ def compare_branches(branch1, branch2, stat, name_only):
         
         diff_output = repo.git.execute(args)
         if diff_output:
-            console.print(f"\n[bold cyan]File Differences:[/bold cyan]")
+            console.print("\n[bold cyan]File Differences:[/bold cyan]")
             console.print(diff_output)
         
         log_command('compare branches', True, f"Compared {branch1} and {branch2}")
@@ -160,12 +160,12 @@ def compare_with_remote(branch, remote):
         console.print(create_panel(panel_content, "Local vs Remote"))
         
         if commits_ahead:
-            console.print(f"\n[bold green]Unpushed commits:[/bold green]")
+            console.print("\n[bold green]Unpushed commits:[/bold green]")
             for commit in commits_ahead[:5]:
                 console.print(f"  [yellow]{commit.hexsha[:7]}[/yellow] {commit.message.strip()[:60]}")
         
         if commits_behind:
-            console.print(f"\n[bold red]Commits from remote:[/bold red]")
+            console.print("\n[bold red]Commits from remote:[/bold red]")
             for commit in commits_behind[:5]:
                 console.print(f"  [yellow]{commit.hexsha[:7]}[/yellow] {commit.message.strip()[:60]}")
         

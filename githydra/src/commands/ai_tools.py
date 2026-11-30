@@ -67,10 +67,10 @@ def review(file_path):
         
         if review:
             console.print(Panel(
-                f"[bold green]Code Review Results[/bold green]\n\n" +
+                "[bold green]Code Review Results[/bold green]\n\n" +
                 f"Quality Score: {review.get('quality_score', 'N/A')}/10\n\n" +
-                f"Issues:\n" + '\n'.join(f"  - {issue}" for issue in review.get('issues', [])[:5]) + "\n\n" +
-                f"Suggestions:\n" + '\n'.join(f"  - {sug}" for sug in review.get('suggestions', [])[:5]),
+                "Issues:\n" + '\n'.join(f"  - {issue}" for issue in review.get('issues', [])[:5]) + "\n\n" +
+                "Suggestions:\n" + '\n'.join(f"  - {sug}" for sug in review.get('suggestions', [])[:5]),
                 border_style="green"
             ))
             

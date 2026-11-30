@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 📚 Documentation / الوثائق
+    url: https://github.com/Alqudimi/GitHydra/tree/main/docs
+    about: Read the guides before opening an issue - اقرأ الأدلة قبل فتح مشكلة
+  - name: 💬 Discussions / النقاشات
+    url: https://github.com/Alqudimi/GitHydra/discussions
+    about: Ask questions and share ideas - اطرح الأسئلة وشارك الأفكار

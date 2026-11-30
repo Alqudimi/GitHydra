@@ -9,7 +9,7 @@
 المطور
 
 الاسم: عبدالعزيز القديمي
-البريد الإلكتروني: eng7mi@gmail.com
+البريد الإلكتروني: abodx1234freey@gmail.com
 المستودع: https://github.com/Alqudimi/GitHydra
 
 المميزات الرئيسية
@@ -455,7 +455,7 @@ githydra template add --help
 tail -f ~/.githydra/logs/githydra_*.log
 ```
 
-البريد الإلكتروني: eng7mi@gmail.com
+البريد الإلكتروني: abodx1234freey@gmail.com
 المستودع: https://github.com/Alqudimi/GitHydra/issues
 
 ---
@@ -597,7 +597,7 @@ tail -f ~/.githydra/logs/githydra_*.log
 ```
 
 Developer: Abdulaziz Alqudimi
-Email: eng7mi@gmail.com
+Email: abodx1234freey@gmail.com
 Repository: https://github.com/Alqudimi/GitHydra
 
 ---

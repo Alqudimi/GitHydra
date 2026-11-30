@@ -195,7 +195,7 @@ class CodeInsights:
         
         file_stats = insights["file_stats"]
         console.print(Panel(
-            f"[bold yellow]File Statistics[/bold yellow]\n\n" +
+            "[bold yellow]File Statistics[/bold yellow]\n\n" +
             f"Total Files: {file_stats['total_files']}\n" +
             f"Total Lines: {file_stats['total_lines']}\n" +
             f"Avg Lines/File: {file_stats['average_lines_per_file']}",

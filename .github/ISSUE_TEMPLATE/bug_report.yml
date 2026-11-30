@@ -1,0 +1,63 @@
+name: "🐛 Bug report / تقرير خطأ"
+description: "Something is not working - شيء لا يعمل بشكل صحيح"
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug!
+        شكرًا لتخصيصك وقتًا للإبلاغ عن خطأ!
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened? / ماذا حدث؟
+      description: A clear description of the bug. وصف واضح للمشكلة.
+      placeholder: Tell us what you saw, and what you expected to see.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce / خطوات إعادة إنتاج المشكلة
+      placeholder: |
+        1. Run 'githydra ...'
+        2. See error...
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Output or error message / المخرجات أو رسالة الخطأ
+      render: shell
+
+  - type: input
+    id: version
+    attributes:
+      label: GitHydra version / إصدار GitHydra
+      description: Run `githydra --version`
+      placeholder: "3.2.0"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system / نظام التشغيل
+      options:
+        - Windows
+        - macOS
+        - Linux
+        - Other / أخرى
+    validations:
+      required: true
+
+  - type: input
+    id: python
+    attributes:
+      label: Python version / إصدار Python
+      placeholder: "3.12"
+    validations:
+      required: true

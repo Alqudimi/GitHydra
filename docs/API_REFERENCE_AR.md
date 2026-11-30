@@ -9,7 +9,7 @@
 ## معلومات المشروع
 
 **المطور:** عبدالعزيز القديمي  
-**البريد الإلكتروني:** eng7mi@gmail.com  
+**البريد الإلكتروني:** abodx1234freey@gmail.com  
 **المستودع:** https://github.com/Alqudimi/GitHydra
 
 ## الوحدات الرئيسية
@@ -662,8 +662,43 @@ def analyze_commit_frequency():
 للحصول على مساعدة أو المساهمة:
 
 **المطور:** عبدالعزيز القديمي  
-**البريد الإلكتروني:** eng7mi@gmail.com  
+**البريد الإلكتروني:** abodx1234freey@gmail.com  
 **GitHub:** https://github.com/Alqudimi/GitHydra  
 **التوثيق:** https://github.com/Alqudimi/GitHydra/tree/main/docs
 
 </div>
+
+---
+
+## مرجع الأوامر الجديدة (3.2.0)
+
+### `githydra doctor`
+
+| العنصر | التفصيل |
+| --- | --- |
+| الصيغة | `githydra doctor [PATH]` |
+| PATH | مسار المستودع (افتراضي: المجلد الحالي) |
+| رمز الخروج | 0 = لا فشل، 1 = يوجد فشل واحد على الأقل |
+| الفحوصات | git binary، الإصدار، الهوية، حالة الشجرة، remotes، ملفات >10MB، .gitignore، إضافات web/ai |
+
+### `githydra changelog generate`
+
+| الخيار | القصير | الافتراضي | الوصف |
+| --- | --- | --- | --- |
+| `--output` | `-o` | `CHANGELOG.md` | مسار ملف المخرجات |
+| `--limit` | `-l` | `200` | أقصى عدد التزامات |
+| `--all` | — | معطل | تضمين كل التاريخ لا فقط ما بعد آخر وسم |
+
+التصنيف المدعوم: `feat` ✨، `fix` 🐛، `perf` ⚡، `refactor` ♻️، `docs` 📚،
+`style` 🎨، `test` ✅، `build` 📦، `ci` 👷، `chore` 🔧، وبقية الالتزامات في 🔍 Other.
+
+### `githydra ignore`
+
+| الأمر | الوظيفة |
+| --- | --- |
+| `ignore list` | عرض `.gitignore` مرقّمًا مع نوع كل سطر |
+| `ignore add PATTERN...` | إضافة نمط أو أكثر (يتخطى الموجود) |
+| `ignore remove PATTERN...` | حذف إدخالات مطابقة تمامًا |
+| `ignore template [NAME]` | بلا اسم: عرض القوالب؛ باسم: تطبيقها |
+
+القوالب: `python`, `node`, `java`, `vscode`, `jetbrains`, `macos`, `windows`, `linux`.

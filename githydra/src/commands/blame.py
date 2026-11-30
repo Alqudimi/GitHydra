@@ -1,7 +1,7 @@
 """Git blame command to show line-by-line authorship"""
 
 import click
-from githydra.src.ui.console import console, print_success, print_error, print_info, create_table
+from githydra.src.ui.console import console, print_error, print_info, create_table
 from githydra.src.utils.git_helper import get_repo
 from githydra.src.logger import log_command
 

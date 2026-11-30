@@ -6,12 +6,8 @@ from rich.panel import Panel
 from rich.tree import Tree
 from rich.progress import Progress, SpinnerColumn, TextColumn, BarColumn, TimeRemainingColumn
 from rich.syntax import Syntax
-from rich.text import Text
 from rich.align import Align
-from rich.layout import Layout
 from rich import box
-from rich.live import Live
-from rich.spinner import Spinner
 import time
 from typing import List, Optional
 
@@ -70,7 +66,8 @@ COLOR_THEMES = {
 
 def print_banner():
     """Print beautiful Githydra banner with branding"""
-    banner_text = """
+    from githydra import __version__
+    banner_text = f"""
 ╔═══════════════════════════════════════════════════════════╗
 ║                                                           ║
 ║   ██████╗ ██╗████████╗██╗  ██╗██╗   ██╗██████╗ ██████╗   ║
@@ -83,7 +80,7 @@ def print_banner():
 ║            🔱 Git Automation & Management Tool 🔱         ║
 ║                                                           ║
 ║         Developer: Abdulaziz Alqudimi                     ║
-║         Version: 3.0.0                                    ║
+║         Version: {__version__:<10}                            ║
 ║                                                           ║
 ╚═══════════════════════════════════════════════════════════╝
     """
@@ -278,10 +275,11 @@ def create_status_badge(status: str, text: str):
 
 def print_footer():
     """Print beautiful footer with developer credit"""
+    from githydra import __version__
     footer = Panel(
         Align.center(
             f"[dim]Made with {ICONS['fire']} by [bold cyan]Abdulaziz Alqudimi[/bold cyan]\n"
-            f"Githydra v3.0 - Powerful Git Automation Tool[/dim]"
+            f"Githydra v{__version__} - Powerful Git Automation Tool[/dim]"
         ),
         box=box.DOUBLE,
         border_style="dim cyan"

@@ -1,7 +1,14 @@
 import os
 import logging
 from typing import Optional, Dict, Any
-from google import genai
+
+try:
+    # Optional dependency: pip install githydra[ai]
+    from google import genai
+    GENAI_AVAILABLE = True
+except ImportError:  # AI features degrade gracefully when the SDK is missing
+    genai = None
+    GENAI_AVAILABLE = False
 
 logger = logging.getLogger(__name__)
 
@@ -11,33 +18,38 @@ class AIService:
     AI Service for GitHydra with optional Gemini API integration.
     If API key is not available or connection fails, features work without AI.
     """
-    
+
+    DEFAULT_MODEL = "gemini-1.5-flash"
+
     def __init__(self):
         self.model = None
         self.enabled = False
+        self.client = None
         self._initialize_client()
-    
+
     def _initialize_client(self):
         """Initialize Gemini client if API key is available."""
         api_key = os.environ.get("GEMINI_API_KEY")
-        
-        if api_key:
-            try:
-                
 
-                 
-                    
-                
-                    
-                self.client = genai.Client(api_key=api_key)
-                self.model = "gemini-1.5-flash",
-                self.enabled = True
-                logger.info("AI Service initialized with Gemini API")
-            except Exception as e:
-                logger.warning(f"Failed to initialize Gemini client: {e}")
-                logger.info("AI features will be disabled")
-        else:
+        if not api_key:
             logger.info("GEMINI_API_KEY not found - AI features disabled")
+            return
+
+        if not GENAI_AVAILABLE:
+            logger.info(
+                "google-genai SDK not installed (pip install githydra[ai]) - "
+                "AI features disabled"
+            )
+            return
+
+        try:
+            self.client = genai.Client(api_key=api_key)
+            self.model = os.environ.get("GEMINI_MODEL", self.DEFAULT_MODEL)
+            self.enabled = True
+            logger.info("AI Service initialized with Gemini API")
+        except Exception as e:
+            logger.warning(f"Failed to initialize Gemini client: {e}")
+            logger.info("AI features will be disabled")
     
     def is_enabled(self) -> bool:
         """Check if AI service is enabled."""

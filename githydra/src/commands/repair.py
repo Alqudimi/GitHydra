@@ -56,9 +56,9 @@ def gc(aggressive):
             task = progress.add_task("Running garbage collection...", total=100)
             
             if aggressive:
-                result = repo.git.gc('--aggressive', '--prune=now')
+                repo.git.gc('--aggressive', '--prune=now')
             else:
-                result = repo.git.gc('--auto')
+                repo.git.gc('--auto')
             
             progress.update(task, completed=100)
         
@@ -128,13 +128,13 @@ def repo_info():
             branch = repo.active_branch.name
             info_content += f"[bold cyan]Current Branch:[/bold cyan] {branch}\n"
         except:
-            info_content += f"[bold cyan]Current Branch:[/bold cyan] (detached HEAD)\n"
+            info_content += "[bold cyan]Current Branch:[/bold cyan] (detached HEAD)\n"
         
         try:
             commit_count = len(list(repo.iter_commits()))
             info_content += f"[bold cyan]Total Commits:[/bold cyan] {commit_count}\n"
         except:
-            info_content += f"[bold cyan]Total Commits:[/bold cyan] 0\n"
+            info_content += "[bold cyan]Total Commits:[/bold cyan] 0\n"
         
         branch_count = len(list(repo.branches))
         info_content += f"[bold cyan]Total Branches:[/bold cyan] {branch_count}\n"

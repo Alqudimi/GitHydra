@@ -56,7 +56,7 @@ def create_branch(branch_name, checkout):
         return
     
     try:
-        new_branch = repo.create_head(branch_name)
+        repo.create_head(branch_name)
         print_success(f"Created branch '{branch_name}'")
         
         if checkout:
@@ -119,7 +119,6 @@ def merge_branch(branch_name, no_ff):
     
     try:
         current = repo.active_branch.name
-        base = repo.heads[branch_name]
         
         repo.git.merge(branch_name, no_ff=no_ff)
         

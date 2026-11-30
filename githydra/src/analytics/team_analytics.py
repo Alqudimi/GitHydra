@@ -157,7 +157,7 @@ class TeamAnalytics:
         
         collab = analytics["collaboration"]
         console.print(Panel(
-            f"[bold yellow]Collaboration Metrics[/bold yellow]\n\n" +
+            "[bold yellow]Collaboration Metrics[/bold yellow]\n\n" +
             f"Total Files: {collab['total_files']}\n" +
             f"Collaborative Files: {collab['collaborative_files']}\n" +
             f"Collaboration Rate: {collab['collaboration_rate']:.1%}",

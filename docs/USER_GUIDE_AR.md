@@ -488,7 +488,7 @@ githydra config get <key>
 ```bash
 githydra config set <key> <value>
 githydra config set user.name "عبدالعزيز القديمي"
-githydra config set user.email "eng7mi@gmail.com"
+githydra config set user.email "abodx1234freey@gmail.com"
 ```
 
 #### حذف تكوين
@@ -571,14 +571,57 @@ githydra commit -m "حل النزاع"
 ## الدعم
 
 للحصول على المساعدة:
-- **البريد الإلكتروني:** eng7mi@gmail.com
+- **البريد الإلكتروني:** abodx1234freey@gmail.com
 - **GitHub:** https://github.com/Alqudimi/GitHydra
 - **التوثيق:** راجع الملفات في مجلد docs/
 
 ## المطور
 
 **الاسم:** عبدالعزيز القديمي  
-**البريد الإلكتروني:** eng7mi@gmail.com  
+**البريد الإلكتروني:** abodx1234freey@gmail.com  
 **المستودع:** https://github.com/Alqudimi/GitHydra
 
 </div>
+
+---
+
+## 🩺 الأوامر الجديدة في الإصدار 3.2.0
+
+### أمر `doctor` — الفحص الصحي الشامل
+
+```bash
+githydra doctor               # فحص المستودع الحالي
+githydra doctor /path/to/repo # فحص مستودع محدد
+```
+
+يفحص 14 بندًا ويعرض جدول PASS/WARN/FAIL: إصدار git، صلاحية المستودع، ضبط
+الهوية (`user.name`/`user.email`)، الملفات غير الملتزَم بها، وجود Remote،
+الملفات المتتبَّعة الأكبر من 10MB، وجود `.gitignore`، وحالة الإضافات الاختيارية
+(web/ai). **رمز الخروج 0 إن لم يوجد فشل و1 إن وُجد** — صالح للأتمتة.
+
+### أمر `changelog` — توليد سجل التغييرات
+
+```bash
+githydra changelog generate                    # منذ آخر وسم
+githydra changelog generate --all              # كل التاريخ
+githydra changelog generate -o docs/CHANGES.md # مسار مخصص
+githydra changelog generate --limit 500        # حد أقصى للالتزامات
+```
+
+يجمع الالتزامات حسب نوعها بصيغة Conventional Commits
+(`feat:` → ✨ Added، `fix:` → 🐛 Fixed، `docs:` → 📚 Documentation، إلخ)
+ويولّد ملف Markdown مرتبًا وجاهزًا للنشر. كلما كتبت رسائل التزام جيدة، حصلت
+على سجل تغييرات ممتاز مجانًا.
+
+### أمر `ignore` — إدارة ملف `.gitignore`
+
+```bash
+githydra ignore list                  # عرض الإدخالات مرقّمة
+githydra ignore add "*.log" build/    # إضافة (بدون تكرار تلقائي)
+githydra ignore remove build/         # حذف إدخال
+githydra ignore template              # عرض القوالب الجاهزة
+githydra ignore template python        # تطبيق قالب كامل
+```
+
+القوالب الجاهزة: `python`، `node`، `java`، `vscode`، `jetbrains`، `macos`،
+`windows`، `linux`. القوالب ذكية: لا تكرر الإدخالات الموجودة أصلًا.

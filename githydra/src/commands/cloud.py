@@ -4,7 +4,7 @@ import click
 import questionary
 from pathlib import Path
 from githydra.src.ui.console import (
-    console, print_success, print_error, print_warning, print_info,
+    console, print_success, print_error, print_info,
     create_professional_table, create_panel, ICONS, print_section_header,
     show_loading_animation, print_animated_notification
 )
@@ -201,7 +201,6 @@ def backup_repo(output):
                 return
         
         output_path = Path(output).absolute()
-        current_path = Path.cwd().absolute()
         
         print_section_header("Repository Backup", ICONS['save'])
         

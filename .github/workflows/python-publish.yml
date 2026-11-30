@@ -1,5 +1,9 @@
 name: Publish GitHydra to PyPI
 
+# Publishes automatically when a version tag (v*) is pushed.
+# Requires the repository secret PYPI_API_TOKEN (an API token from pypi.org).
+# The upload uses --skip-existing, so re-running a release for the same
+# version never fails the workflow if the files were already uploaded.
 
 on:
   push:
@@ -18,20 +22,15 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up Python 3.11
+      - name: Set up Python 3.12
         uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
+          python-version: '3.12'
 
       - name: Upgrade pip and install build tools
         run: |
           python -m pip install --upgrade pip
-          python -m pip install build setuptools wheel
-
-      - name: Show Python & pip info
-        run: |
-          python --version
-          pip --version
+          python -m pip install build twine
 
       - name: Extract tag and package version & compare
         env:
@@ -40,21 +39,15 @@ jobs:
           set -e
           TAG=${GITHUB_REF#refs/tags/}
           echo "Detected tag: $TAG"
-          # استخراج __version__ من githydra/__init__.py
-          if [ ! -f "githydra/__init__.py" ]; then
-            echo "ERROR: githydra/__init__.py not found!"
-            exit 1
-          fi
           PKG_VER=$(python - <<'PY'
 import re, pathlib
 p = pathlib.Path("githydra") / "__init__.py"
 s = p.read_text(encoding="utf-8")
-m = re.search(r"__version__\\s*=\\s*['\\\"]([^'\\\"]+)['\\\"]", s)
+m = re.search(r"__version__\s*=\s*['\"]([^'\"]+)['\"]", s)
 print(m.group(1) if m else "")
 PY
 )
           echo "Package version: $PKG_VER"
-          
           if [ "$TAG" != "v$PKG_VER" ]; then
             echo "Tag and package version mismatch: tag=$TAG vs package=$PKG_VER"
             exit 1
@@ -66,30 +59,35 @@ PY
           python -m build
           ls -l dist/
 
+      - name: Verify distributions with twine
+        run: twine check dist/*
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
   publish:
     name: Publish to PyPI
     needs: build-and-verify
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
 
-      - name: Set up Python 3.11
+      - name: Set up Python 3.12
         uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
+          python-version: '3.12'
 
-      - name: Install runner deps
-        run: |
-          python -m pip install --upgrade pip
-          python -m pip install build twine
+      - name: Install twine
+        run: python -m pip install --upgrade twine
 
-      - name: Build (again, in case workspace started fresh)
-        run: python -m build
-
-      - name: Publish to PyPI (using pypa action)
-        uses: pypa/gh-action-pypi-publish@v1.9.0
-        with:
-          user: __token__
-          password: ${{ secrets.PYPI_API_TOKEN }}
+      - name: Publish to PyPI (skips files that already exist)
+        env:
+          TWINE_USERNAME: __token__
+          TWINE_PASSWORD: ${{ secrets.PYPI_API_TOKEN }}
+        run: twine upload --skip-existing --non-interactive dist/*

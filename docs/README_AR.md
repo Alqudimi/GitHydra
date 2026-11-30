@@ -9,7 +9,7 @@ GitHydra هي أداة قوية مبنية على Python توفر واجهة ج�
 ## المطور
 
 **الاسم:** عبدالعزيز القديمي  
-**البريد الإلكتروني:** eng7mi@gmail.com  
+**البريد الإلكتروني:** abodx1234freey@gmail.com  
 **المستودع:** https://github.com/Alqudimi/GitHydra
 
 ## المميزات الرئيسية
@@ -235,7 +235,23 @@ githydra stats languages          # توزيع اللغات
 ## الدعم
 
 للحصول على الدعم، يرجى التواصل مع:
-- **البريد الإلكتروني:** eng7mi@gmail.com
+- **البريد الإلكتروني:** abodx1234freey@gmail.com
 - **GitHub:** https://github.com/Alqudimi/GitHydra
 
 </div>
+
+---
+
+## أدلة جديدة أُضيفت في 3.2.0
+
+- [FAQ_AR.md](FAQ_AR.md) — 35+ سؤالًا شائعًا بأجوبة مفصلة
+- [TROUBLESHOOTING_AR.md](TROUBLESHOOTING_AR.md) — حل المشاكل خطوة بخطوة
+- [CHEATSHEET_AR.md](CHEATSHEET_AR.md) — كل الأوامر في ورقة واحدة
+- [WEB_DASHBOARD_AR.md](WEB_DASHBOARD_AR.md) — دليل لوحة الويب وأمانها
+- [AI_FEATURES_AR.md](AI_FEATURES_AR.md) — دليل ميزات الذكاء الاصطناعي
+- [EXAMPLES_AR.md](EXAMPLES_AR.md) — 18 مثالًا عمليًا متدرجًا
+- [INDEX_AR.md](INDEX_AR.md) — خريطة كل التوثيق
+
+وأوامر جديدة: `doctor` (فحص صحة شامل)، `changelog generate` (توليد سجل
+تغييرات مجمّع)، و`ignore` (إدارة .gitignore بقوالب جاهزة).
+الفهرس الكامل دائمًا: [INDEX_AR.md](INDEX_AR.md).

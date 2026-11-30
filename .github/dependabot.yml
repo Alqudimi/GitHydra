@@ -1,0 +1,13 @@
+version: 2
+updates:
+  # Keep GitHub Actions versions fresh
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+
+  # Keep Python dependencies fresh
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "weekly"

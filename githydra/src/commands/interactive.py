@@ -6,9 +6,9 @@ import subprocess
 import sys
 from pathlib import Path
 from githydra.src.ui.console import (
-    console, print_success, print_error, create_panel, print_banner,
-    print_section_header, ICONS, create_professional_table, print_footer,
-    show_loading_animation, print_animated_notification, create_colorful_list
+    console, print_error, create_panel, print_banner,
+    print_section_header, ICONS, print_footer,
+    print_animated_notification, create_colorful_list
 )
 from githydra.src.logger import log_command
 
@@ -103,12 +103,17 @@ MAIN_MENU = {
         ('3', f'{ICONS["trash"]} Clean unused objects', 'repair prune'),
         ('4', f'{ICONS["wrench"]} Repair index', 'repair index'),
         ('5', f'{ICONS["info"]} Show repository info', 'repair info'),
+        ('6', f'{ICONS["shield"]} Health check (doctor)', 'doctor'),
+        ('7', f'{ICONS["book"]} Generate changelog', 'changelog generate'),
     ]),
     'd': (f'{ICONS["wrench"]} Configuration', [
         ('1', f'{ICONS["magnify"]} List configuration', 'config list'),
         ('2', f'{ICONS["wrench"]} Set configuration', 'config set'),
         ('3', f'{ICONS["magnify"]} List aliases', 'alias list'),
         ('4', f'{ICONS["plus"]} Add alias', 'alias add'),
+        ('5', f'{ICONS["magnify"]} List .gitignore entries', 'ignore list'),
+        ('6', f'{ICONS["plus"]} Add .gitignore entry', 'ignore add'),
+        ('7', f'{ICONS["package"]} Add ignore template', 'ignore template python'),
     ]),
     'e': (f'{ICONS["remote"]} Cloud Integration', [
         ('1', f'{ICONS["shield"]} Connect to GitHub', 'cloud connect-github'),
@@ -156,7 +161,7 @@ def display_main_menu():
     for key, (category, _) in MAIN_MENU.items():
         items.append((f"[bold yellow]{key.upper()}[/bold yellow].", category, "bright_white"))
     
-    items.append((f"[bold yellow]0[/bold yellow].", f"{ICONS['cross']} Exit", "bright_white"))
+    items.append(("[bold yellow]0[/bold yellow].", f"{ICONS['cross']} Exit", "bright_white"))
     
     menu_content = create_colorful_list(items, "")
     
@@ -179,7 +184,7 @@ def display_category_menu(category_key):
     for key, description, _ in options:
         items.append((f"[bold yellow]{key}[/bold yellow].", description, "bright_white"))
     
-    items.append((f"[bold yellow]0[/bold yellow].", f"{ICONS['arrow']} Back to main menu", "bright_white"))
+    items.append(("[bold yellow]0[/bold yellow].", f"{ICONS['arrow']} Back to main menu", "bright_white"))
     
     menu_content = create_colorful_list(items, "")
     
@@ -201,7 +206,7 @@ def interactive_cmd():
                 
                 choice = questionary.text(
                     f"{ICONS['arrow']} Enter your choice:",
-                    validate=lambda x: x.lower() in ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f', 'g']
+                    validate=lambda x: x.lower() in ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h']
                 ).ask()
                 
                 if not choice:

@@ -9,7 +9,7 @@
 ## معلومات المشروع
 
 **المشرف الرئيسي:** عبدالعزيز القديمي  
-**البريد الإلكتروني:** eng7mi@gmail.com  
+**البريد الإلكتروني:** abodx1234freey@gmail.com  
 **المستودع:** https://github.com/Alqudimi/GitHydra  
 **الترخيص:** MIT
 
@@ -366,7 +366,7 @@ def test_bug_fixed():
 
 2. **البريد الإلكتروني:**
    - للاستفسارات الخاصة
-   - eng7mi@gmail.com
+   - abodx1234freey@gmail.com
 
 3. **التوثيق:**
    - راجع `docs/` للأدلة
@@ -403,7 +403,7 @@ def test_bug_fixed():
 مساهمتك تجعل GitHydra أفضل للجميع. نقدر وقتك وجهدك!
 
 **المشرف:** عبدالعزيز القديمي  
-**البريد الإلكتروني:** eng7mi@gmail.com  
+**البريد الإلكتروني:** abodx1234freey@gmail.com  
 **المستودع:** https://github.com/Alqudimi/GitHydra
 
 </div>

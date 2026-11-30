@@ -1,491 +1,294 @@
-# GitHydra 
+<div align="center">
 
 <p align="center">
   <a href="https://github.com/Alqudimi/GitHydra">
-    <img src="assets/images/logo.png" alt="شعار المشروع" width="450" height="450">
+    <img src="assets/images/logo.png" alt="GitHydra Logo" width="280" height="280">
   </a>
 </p>
 
-<h1 align="center">GitHydra</h1>
-
-<p align="center">
-  . is a powerful Python-based command-line tool that transforms Git into an intuitive, beautiful experience. Built with Rich for stunning terminal UI, Click for robust CLI framework, and GitPython for seamless Git integration.
-  <br />
-  <a href="https://github.com/Alqudimi/GitHydra/doc"><strong>استكشف الوثائق »</strong></a>
-  <br />
-  <br />
-  <a href="https://github.com/Alqudimi/GitHydra/issues">الإبلاغ عن خطأ</a>
-  ·
-  <a href="https://github.com/Alqudimi/GitHydra/issues">طلب ميزة</a>
-</p>
-
-<p align="center">
-  <a href="https://github.com/Alqudimi/GitHydra/blob/main/LICENSE">
-    <img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="الترخيص">
-  </a>
-  <a href="https://github.com/Abdulaziz/GitHydra/releases">
-    <img src="https://img.shields.io/badge/version-1.0.0-green.svg" alt="الإصدار">
-  </a>
-  <a href="https://github.com/Alqudimi/GitHydra/stargazers">
-    <img src="https://img.shields.io/github/stars/Alqudimi/GitHydra.svg?style=social" alt="النجوم">
-  </a>
-</p>
-
-<div align="center">
-
-![Version](https://img.shields.io/badge/version-3.0-blue.svg)
-![Python](https://img.shields.io/badge/python-3.11+-green.svg)
-![License](https://img.shields.io/badge/license-MIT-orange.svg)
-
-**أداة شاملة لإدارة Git مع واجهة طرفية جميلة**
+# 🔱 GitHydra
 
 **Comprehensive Git Automation CLI Tool with Beautiful Terminal UI**
+**أداة شاملة لأتمتة Git بواجهة طرفية جميلة**
 
-[English](#english) | [العربية](#arabic)
+Turn Git into a guided, colorful, bilingual experience — 36 command groups,
+one interactive menu, an optional local web dashboard, and optional AI helpers.
+
+[![PyPI version](https://img.shields.io/pypi/v/githydra.svg)](https://pypi.org/project/githydra/)
+[![Python versions](https://img.shields.io/pypi/pyversions/githydra.svg)](https://pypi.org/project/githydra/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![CI](https://github.com/Alqudimi/GitHydra/actions/workflows/ci.yml/badge.svg)](https://github.com/Alqudimi/GitHydra/actions/workflows/ci.yml)
+[![Publish](https://github.com/Alqudimi/GitHydra/actions/workflows/python-publish.yml/badge.svg)](https://github.com/Alqudimi/GitHydra/actions/workflows/python-publish.yml)
+[![Downloads](https://img.shields.io/pypi/dm/githydra.svg)](https://pypi.org/project/githydra/)
+
+[English](#english) | [العربية](#arabic) | [Documentation](docs/INDEX_AR.md) | [Quick Start](#-installation) | [llms.txt](llms.txt)
 
 </div>
 
 ---
 
-## <a name="english"></a>English Documentation
+## <a name="english"></a>📘 English
 
-### ✨ Features
+### What is GitHydra?
 
-**13 Feature Categories | 33 Command Groups | 70+ Operations**
+GitHydra wraps the **entire Git workflow** in a beautiful, guided terminal
+application. Instead of memorizing dozens of `git` flags, you get clear menus,
+colored tables, progress bars, safe confirmations, and bilingual help text.
+Everything you already know about Git still works underneath — GitHydra is a
+friendly face over a 100% standard repository.
 
-#### 1️⃣ Repository Operations
-- Initialize repositories
-- View detailed status
-- Clone with progress tracking
+- **36 command groups, 90+ operations** — from `init` to `submodule`, `bisect`,
+  `worktree`, `bundle`, analytics and beyond.
+- **Interactive menu mode** — never type a command again: category menus cover
+  every feature.
+- **Local web dashboard** (optional) — browse status, branches, commits, stashes
+  and tags in your browser.
+- **AI helpers** (optional) — generate commit messages, review code, detect
+  bugs with Gemini.
+- **Bilingual** — English and Arabic documentation and messages.
+- **Safe by default** — localhost-only dashboard, debug off, token auth option,
+  no telemetry, works fully offline.
 
-#### 2️⃣ File & Staging
-- Interactive staging area
-- Smart file selection
-- Stage/unstage management
+### 🆕 What's new in 3.2.0
 
-#### 3️⃣ Commits & History
-- Beautiful commit creation
-- Rich history viewer with graph
-- Advanced search and filtering
+- **`githydra doctor`** — health check for Git, your repository and optional
+  components (identity, remotes, large files, `.gitignore`, extras).
+- **`githydra changelog generate`** — build a grouped `CHANGELOG.md` from your
+  commit history.
+- **`githydra ignore`** — manage `.gitignore` with ready-made templates
+  (python, node, java, vscode, jetbrains, macos, windows, linux).
+- **Critical fixes** — the CLI no longer crashes when optional extras are
+  missing; `githydra web` now ships with the package; 112 stray `__pycache__`
+  files removed; versions unified.
+- **Security hardening** — dashboard binds to 127.0.0.1, debug off by default,
+  optional `GITHYDRA_WEB_TOKEN` API authentication.
 
-#### 4️⃣ Branches
-- Create, delete, rename branches
-- Switch branches seamlessly
-- Track remote branches
-
-#### 5️⃣ Remote & Sync
-- Manage remotes
-- Push/pull/fetch operations
-- Smart sync strategies
-
-#### 6️⃣ Advanced Operations
-- Stash management
-- Tag creation
-- Reset, revert, cherry-pick
-- Enhanced diff viewer
-
-#### 7️⃣ Submodules & Worktrees
-- **Submodules**: add, init, update, status, sync, foreach, deinit
-- **Worktrees**: create multiple working trees, list, remove, prune, lock/unlock, move
-
-#### 8️⃣ Debugging & Search
-- **Bisect**: Binary search to find bugs
-- **Blame**: Line-by-line authorship with statistics
-- **Reflog**: View and manage reference logs
-
-#### 9️⃣ Patches & Bundles
-- **Patches**: Create, apply, format patches
-- **Bundles**: Transport repositories via bundle files
-
-#### 🅰️ Conflicts & Merging
-- List conflicted files
-- Accept ours/theirs strategies
-- Launch merge tools
-- Abort operations safely
-
-#### 🅱️ Statistics & Analysis
-- Repository overview
-- Contributor statistics
-- Activity analysis
-- File statistics
-- Language distribution
-
-#### ©️ Maintenance & Repair
-- Archive creation (zip, tar, tar.gz)
-- Clean untracked files
-- Repository integrity checks
-- Garbage collection
-
-#### 🅳 Configuration
-- Git config management
-- Command aliases
-- User preferences
+See [CHANGELOG.md](CHANGELOG.md) for the full history.
 
 ### 📦 Installation
 
-#### Quick Install
+Requires **Python 3.8+** and **Git ≥ 2.20**.
+
 ```bash
-pip install -e .
-pip install githydra 
+# Core CLI (recommended)
+pip install githydra
+
+# With the web dashboard
+pip install githydra[web]
+
+# With AI helpers (Gemini)
+pip install githydra[ai]
+
+# Everything
+pip install githydra[web,ai]
 ```
 
-#### Manual Installation
+Verify the installation:
+
+```bash
+githydra --version
+githydra doctor        # full health check
+```
+
+<details>
+<summary><b>Install from source / development</b></summary>
+
 ```bash
 git clone https://github.com/Alqudimi/GitHydra.git
-cd githydra
-pip install -r requirements.txt
+cd GitHydra
+python -m venv .venv
+source .venv/bin/activate            # Windows: .venv\Scripts\activate
+pip install -e ".[dev,web,ai]"        # dev = pytest, ruff, build, twine
 ```
 
-### 🎯 Usage
+</details>
 
-#### Interactive Mode (Recommended)
+### 🚀 Quick Start
+
+```bash
+# 1. Start anywhere — no command? the interactive menu opens automatically
+githydra
+
+# 2. Or create a project and go
+mkdir my-app && cd my-app
+githydra init
+githydra ignore template python      # ready-made .gitignore
+githydra doctor                      # everything OK?
+
+# 3. Daily work
+githydra status                      # what changed?
+githydra stage add --all             # stage everything
+githydra commit -m "feat: first feature"
+githydra branch create feature-x
+githydra sync push
+
+# 4. At release time
+githydra changelog generate          # grouped CHANGELOG.md
+githydra tag create v1.0.0
+```
+
+### 🗂 Command Overview
+
+| Area | Commands |
+| --- | --- |
+| Repository | `init`, `status`, `clone` (via `sync clone`), `repair info/fsck/gc/prune/index` |
+| Staging & commits | `stage add/remove/diff`, `commit -m`, `commit --amend`, `notes add` |
+| History | `log --graph`, `reflog show`, `blame FILE`, `compare branches/commits/with-remote` |
+| Branches | `branch list/create/switch/delete/merge` |
+| Remote & sync | `remote add/list`, `sync push/pull/fetch/clone` |
+| Advanced | `stash save/list/apply`, `tag create/list`, `reset`, `revert`, `cherry-pick`, `rebase`, `conflicts ours/theirs/abort` |
+| Submodules & worktrees | `submodule add/update/status/sync`, `worktree add/list/remove/prune/lock/unlock/move` |
+| Debugging | `bisect start/good/bad/reset`, `blame`, `reflog` |
+| Patches & bundles | `patch create/apply/format`, `bundle create/verify` |
+| Statistics | `stats overview/contributors/activity/files/languages`, `analytics` |
+| **New: Health** | `doctor`, `changelog generate`, `ignore list/add/remove/template` |
+| Config | `config list/set`, `alias add/list`, `template list/add/create/export/import` |
+| Web & AI | `web`, `ai generate-commit/review-code/detect-bugs` |
+| Project & team | `project init/issues/milestones/board`, `team contributors/pr-list/workflow` |
+| Cloud | `cloud connect-github/repos/sync/backup/issues/releases` |
+
+`githydra --help` lists everything; `githydra <command> --help` explains each
+group. The complete reference is in
+[docs/API_REFERENCE_AR.md](docs/API_REFERENCE_AR.md) and the quick card in
+[docs/CHEATSHEET_AR.md](docs/CHEATSHEET_AR.md).
+
+### 🖥 Interactive Mode
+
 ```bash
 githydra interactive
-# or
-python githydra.py interactive
 ```
 
-#### Command Line Mode
+A full menu interface with 17 categories (repository, staging, commits,
+branches, remote, advanced, submodules, debugging, patches, conflicts,
+statistics, maintenance, configuration, cloud, project, team, templates).
+Every menu entry prints the exact command it runs, so you learn Git while
+using it.
+
+### 🌐 Web Dashboard (optional)
+
 ```bash
-githydra status
-githydra commit -m "Your message"
-githydra branch list
-githydra log --graph
-githydra submodule add <url>
-githydra statistics overview
-githydra compare branches main develop
+pip install githydra[web]
+githydra web                # http://127.0.0.1:5000
+githydra web --port 8080 --no-browser
 ```
 
-#### Available Commands
+Browse status, branches, commits, staging, stashes, remotes and tags in a
+clean local UI. Security defaults: binds to **127.0.0.1**, debug **off**,
+and setting `GITHYDRA_WEB_TOKEN` requires every API call to authenticate.
+Details: [docs/WEB_DASHBOARD_AR.md](docs/WEB_DASHBOARD_AR.md).
+
+### 🤖 AI Helpers (optional)
+
 ```bash
-githydra --help
-githydra <command> --help
+pip install githydra[ai]
+export GEMINI_API_KEY=your-key      # from Google AI Studio
+githydra ai generate-commit         # suggests a commit message from staged changes
+githydra ai review-code             # quality review of pasted code
+githydra ai detect-bugs             # bug detection with severity
 ```
 
-### 📋 Command Examples
+Everything works without the key — AI is strictly opt-in and never blocks
+normal usage. Details: [docs/AI_FEATURES_AR.md](docs/AI_FEATURES_AR.md).
 
-#### Repository Operations
+### 🧪 Testing & Quality
+
 ```bash
-githydra init [path]              # Initialize repository
-githydra status                   # Show status
-githydra clone <url>              # Clone repository
+pip install -e ".[dev]"
+pytest tests/          # 40+ tests: commands, packaging, web app, security
+ruff check githydra/ tests/
 ```
 
-#### Staging & Commits
-```bash
-githydra stage add --interactive  # Interactive staging
-githydra commit -m "message"      # Create commit
-githydra log --graph --limit 20   # View history
-```
+CI runs the lint + full test matrix (Python 3.9–3.12) and a package build
+check on every push and pull request.
 
-#### Branch Management
-```bash
-githydra branch create feature    # Create branch
-githydra branch switch develop    # Switch branch
-githydra branch delete old-branch # Delete branch
-```
+### 🤝 Contributing & Support
 
-#### Remote Operations
-```bash
-githydra remote add origin <url>  # Add remote
-githydra sync push                # Push changes
-githydra sync pull                # Pull changes
-```
-
-#### Advanced Features
-```bash
-githydra stash save -m "WIP"      # Stash changes
-githydra tag create v1.0          # Create tag
-githydra bisect start             # Start bisect
-githydra blame src/main.py        # Show authorship
-githydra archive create --format zip  # Create archive
-```
-
-#### Statistics & Analysis
-```bash
-githydra statistics overview      # Repository stats
-githydra statistics contributors  # Contributor stats
-githydra statistics activity      # Activity analysis
-```
-
-#### Debugging Tools
-```bash
-githydra bisect start             # Find bugs
-githydra blame <file>             # Line authorship
-githydra reflog show              # View reflog
-```
-
-### 🎨 Features Highlights
-
-- **Beautiful UI**: Rich terminal interface with colors, tables, and progress bars
-- **Interactive Menus**: User-friendly navigation through all features
-- **Comprehensive Logging**: All operations logged to `~/.githydra/logs/`
-- **Smart Error Handling**: Graceful error messages and recovery
-- **Configuration**: Customizable via `~/.githydra/config.yaml`
-- **Aliases**: Create shortcuts for frequent commands
-- **Progress Tracking**: Visual feedback for long operations
-- **Git Integration**: Seamless GitPython backend
-
-### 📁 Project Structure
-
-```
-githydra/
-├── githydra.py              # Main entry point
-├── src/
-│   ├── commands/            # All command implementations
-│   ├── ui/                  # Rich UI components
-│   ├── utils/               # Utility functions
-│   └── logger.py            # Logging system
-├── setup.py                 # Installation script
-├── requirements.txt         # Dependencies
-└── README.md               # This file
-```
-
-### 🔧 Configuration
-
-GitHydra stores configuration in `~/.githydra/`:
-- `config.yaml` - User preferences
-- `aliases.yaml` - Command aliases
-- `logs/` - Operation logs by date
-
-### 🤝 Contributing
-
-Contributions are welcome! Please feel free to submit issues or pull requests.
+- Read [CONTRIBUTING.md](CONTRIBUTING.md) (English) or
+  [docs/CONTRIBUTING_AR.md](docs/CONTRIBUTING_AR.md) (Arabic).
+- Bug reports and feature requests:
+  [open an issue](https://github.com/Alqudimi/GitHydra/issues).
+- Security issues: see [SECURITY.md](SECURITY.md) — report privately.
 
 ### 📄 License
 
-MIT License - Feel free to use and modify.
-
-### 🐛 Bug Reports
-
-Found a bug? Please open an issue with:
-- GitHydra version
-- Python version
-- Error message
-- Steps to reproduce
+[MIT](LICENSE) © **Abdulaziz Mohammed Alqudimi** (abodx1234freey@gmail.com)
 
 ---
 
-## <a name="arabic"></a>التوثيق العربي
+## <a name="arabic"></a>📘 العربية
 
-### 🚀 نظرة عامة
+### ما هو GitHydra؟
 
-GitHydra هي أداة قوية مبنية على Python لإدارة Git بواجهة طرفية جميلة وسهلة الاستخدام. مبنية باستخدام Rich لواجهة المستخدم، Click لإطار CLI، وGitPython للتكامل مع Git.
+GitHydra يغلف **سير عمل Git كاملًا** في تطبيق طرفي جميل وموجَّه. بدلًا من
+حفظ عشرات الخيارات، تحصل على قوائم واضحة وجداول ملوّنة وأشرطة تقدم وتأكيدات
+آمنة ونصوص مساعدة بالعربية والإنجليزية. كل ما تعرفه عن Git يعمل كما هو تحت
+الغلاف — GitHydra واجهة ودية فوق مستودع قياسي 100%.
 
-### ✨ المميزات
+### 🆕 الجديد في الإصدار 3.2.0
 
-**13 فئة | 33 مجموعة أوامر | أكثر من 70 عملية**
-
-#### 1️⃣ عمليات المستودع
-- تهيئة المستودعات
-- عرض الحالة التفصيلية
-- الاستنساخ مع تتبع التقدم
-
-#### 2️⃣ الملفات والتجهيز
-- منطقة تجهيز تفاعلية
-- اختيار ذكي للملفات
-- إدارة التجهيز/إلغاء التجهيز
-
-#### 3️⃣ الالتزامات والتاريخ
-- إنشاء التزامات جميلة
-- عارض تاريخ غني بالرسوم البيانية
-- البحث والتصفية المتقدمة
-
-#### 4️⃣ الفروع
-- إنشاء وحذف وإعادة تسمية الفروع
-- التبديل بين الفروع بسلاسة
-- تتبع الفروع البعيدة
-
-#### 5️⃣ البعيد والمزامنة
-- إدارة المستودعات البعيدة
-- عمليات الدفع/السحب/الجلب
-- استراتيجيات المزامنة الذكية
-
-#### 6️⃣ العمليات المتقدمة
-- إدارة التخزين المؤقت
-- إنشاء الوسوم
-- إعادة التعيين والاستعادة واختيار الكرز
-- عارض الفروقات المحسّن
-
-#### 7️⃣ الوحدات الفرعية وأشجار العمل
-- **الوحدات الفرعية**: إضافة، تهيئة، تحديث، حالة، مزامنة
-- **أشجار العمل**: إنشاء أشجار عمل متعددة، قائمة، إزالة
-
-#### 8️⃣ التصحيح والبحث
-- **Bisect**: بحث ثنائي لإيجاد الأخطاء
-- **Blame**: معرفة من كتب كل سطر
-- **Reflog**: عرض وإدارة سجلات المراجع
-
-#### 9️⃣ التصحيحات والحزم
-- **التصحيحات**: إنشاء وتطبيق التصحيحات
-- **الحزم**: نقل المستودعات عبر ملفات الحزم
-
-#### 🅰️ التعارضات والدمج
-- قائمة الملفات المتعارضة
-- قبول استراتيجيات "لنا" أو "لهم"
-- تشغيل أدوات الدمج
-- إلغاء العمليات بأمان
-
-#### 🅱️ الإحصائيات والتحليلات
-- نظرة عامة على المستودع
-- إحصائيات المساهمين
-- تحليل النشاط
-- إحصائيات الملفات
-- توزيع اللغات
-
-#### ©️ الصيانة والإصلاح
-- إنشاء الأرشيفات (zip, tar, tar.gz)
-- تنظيف الملفات غير المتتبعة
-- فحص سلامة المستودع
-- جمع القمامة
-
-#### 🅳 التكوين
-- إدارة إعدادات Git
-- الاختصارات
-- تفضيلات المستخدم
+- **`githydra doctor`** — فحص صحة شامل لـ Git والمستودع والمكونات الاختيارية.
+- **`githydra changelog generate`** — توليد سجل تغييرات مُجمَّع من تاريخ الالتزامات.
+- **`githydra ignore`** — إدارة `.gitignore` بقوالب جاهزة (Python، Node، Java...).
+- **إصلاحات حرجة** — لم يعد البرنامج ينهار عند غياب المكونات الاختيارية، وأمر
+  `web` أصبح يُشحن مع الحزمة، وحُذفت 112 ملف `__pycache__` خاطئة، ووُحِّدت الإصدارات.
+- **تحصين أمني** — لوحة الويب تُنصِّت على 127.0.0.1 فقط، ووضع التصحيح مغلق
+  افتراضيًا، مع مصادقة اختيارية عبر `GITHYDRA_WEB_TOKEN`.
 
 ### 📦 التثبيت
 
-#### التثبيت السريع
 ```bash
-pip install -e .
-pip install githydra 
+pip install githydra            # الأساسي
+pip install githydra[web]       # مع لوحة الويب
+pip install githydra[ai]        # مع ميزات الذكاء الاصطناعي
 ```
 
-#### التثبيت اليدوي
+### 🚀 البداية السريعة
+
 ```bash
-git clone https://github.com/Alqudimi/GitHydra.git
-cd githydra
-pip install -r requirements.txt
+githydra                        # يفتح القائمة التفاعلية تلقائيًا
+githydra init                   # إنشاء مستودع
+githydra ignore template python # ملف .gitignore جاهز
+githydra doctor                 # فحص شامل
+githydra status                 # الحالة
+githydra stage add --all         # تجهيز كل الملفات
+githydra commit -m "feat: أول ميزة"
+githydra changelog generate     # توليد سجل التغييرات
 ```
 
-### 🎯 الاستخدام
+### 📚 الوثائق العربية الكاملة
 
-#### الوضع التفاعلي (موصى به)
-```bash
-githydra interactive
-# أو
-python githydra.py interactive
-```
+| الدليل | الوصف |
+| --- | --- |
+| [خريطة التوثيق](docs/INDEX_AR.md) | فهرس كل الأدلة |
+| [دليل التثبيت](docs/INSTALLATION_AR.md) | تثبيت مفصّل لكل نظام |
+| [دليل المستخدم](docs/USER_GUIDE_AR.md) | شرح كل مجموعة أوامر |
+| [مرجع الأوامر](docs/API_REFERENCE_AR.md) | مرجع كامل بالخيارات |
+| [البطاقة السريعة](docs/CHEATSHEET_AR.md) | كل الأوامر في ورقة واحدة |
+| [الأسئلة الشائعة](docs/FAQ_AR.md) | أسئلة وأجوبة شاملة |
+| [حل المشاكل](docs/TROUBLESHOOTING_AR.md) | تشخيص الأخطاء وحلها |
+| [لوحة الويب](docs/WEB_DASHBOARD_AR.md) | دليل لوحة التحكم |
+| [ميزات AI](docs/AI_FEATURES_AR.md) | الذكاء الاصطناعي |
+| [أمثلة عملية](docs/EXAMPLES_AR.md) | وصفات يومية جاهزة |
+| [دليل المطور](docs/DEVELOPER_GUIDE_AR.md) | بنية الكود والمساهمة |
+| [إدارة المشاريع](docs/PROJECT_MANAGEMENT_AR.md) | القضايا والمعالم |
+| [التعاون الجماعي](docs/TEAM_COLLABORATION_AR.md) | سير العمل الجماعي |
+| [التكامل السحابي](docs/CLOUD_INTEGRATION_AR.md) | ربط GitHub |
+| [القوالب](docs/TEMPLATES.md) | قوالب المشاريع |
+| [المساهمة](docs/CONTRIBUTING_AR.md) | كيف تساهم |
+| [دليل البداية السريعة](QUICKSTART.md) | أول ٥ دقائق |
 
-#### وضع سطر الأوامر
-```bash
-githydra status
-githydra commit -m "رسالتك"
-githydra branch list
-githydra log --graph
-githydra submodule add <url>
-githydra statistics overview
-```
+### 🤝 الدعم والترخيص
 
-### 📋 أمثلة الأوامر
-
-#### عمليات المستودع
-```bash
-githydra init [path]              # تهيئة مستودع
-githydra status                   # عرض الحالة
-githydra clone <url>              # استنساخ مستودع
-```
-
-#### التجهيز والالتزامات
-```bash
-githydra stage add --interactive  # تجهيز تفاعلي
-githydra commit -m "الرسالة"      # إنشاء التزام
-githydra log --graph --limit 20   # عرض التاريخ
-```
-
-#### إدارة الفروع
-```bash
-githydra branch create feature    # إنشاء فرع
-githydra branch switch develop    # التبديل للفرع
-githydra branch delete old-branch # حذف فرع
-```
-
-#### العمليات البعيدة
-```bash
-githydra remote add origin <url>  # إضافة مستودع بعيد
-githydra sync push                # دفع التغييرات
-githydra sync pull                # سحب التغييرات
-```
-
-#### المميزات المتقدمة
-```bash
-githydra stash save -m "عمل جاري" # حفظ مؤقت
-githydra tag create v1.0          # إنشاء وسم
-githydra bisect start             # بدء البحث الثنائي
-githydra blame src/main.py        # عرض المؤلف
-githydra archive create --format zip  # إنشاء أرشيف
-```
-
-#### الإحصائيات والتحليلات
-```bash
-githydra statistics overview      # إحصائيات المستودع
-githydra statistics contributors  # إحصائيات المساهمين
-githydra statistics activity      # تحليل النشاط
-```
-
-### 🎨 المميزات البارزة
-
-- **واجهة جميلة**: واجهة طرفية غنية بالألوان والجداول وأشرطة التقدم
-- **قوائم تفاعلية**: تنقل سهل عبر جميع المميزات
-- **تسجيل شامل**: جميع العمليات مسجلة في `~/.githydra/logs/`
-- **معالجة ذكية للأخطاء**: رسائل خطأ واضحة واستعادة تلقائية
-- **التكوين**: قابل للتخصيص عبر `~/.githydra/config.yaml`
-- **الاختصارات**: إنشاء اختصارات للأوامر المتكررة
-- **تتبع التقدم**: ملاحظات مرئية للعمليات الطويلة
-- **تكامل Git**: خلفية GitPython سلسة
-
-### 🔧 التكوين
-
-يخزن GitHydra التكوين في `~/.githydra/`:
-- `config.yaml` - تفضيلات المستخدم
-- `aliases.yaml` - اختصارات الأوامر
-- `logs/` - سجلات العمليات حسب التاريخ
-
-### 👨‍💻 Developer / المطور
-
-**Name / الاسم:** Abdulaziz Alqudimi  
-**Email / البريد الإلكتروني:** eng7mi@gmail.com  
-**Repository / المستودع:** https://github.com/Alqudimi/GitHydra
-
-### 🤝 Contributing / المساهمة
-
-Contributions are welcome! Feel free to submit issues or pull requests.
-
-المساهمات مرحب بها! لا تتردد في إرسال المشاكل أو طلبات السحب.
-
-### 📧 Contact / التواصل
-
-For questions, suggestions, or support:
-- **Email:** eng7mi@gmail.com
-- **GitHub Issues:** https://github.com/Alqudimi/GitHydra/issues
-
-للأسئلة أو الاقتراحات أو الدعم:
-- **البريد الإلكتروني:** eng7mi@gmail.com
-- **مشاكل GitHub:** https://github.com/Alqudimi/GitHydra/issues
-
-### 📄 License / الترخيص
-
-MIT License - Free to use and modify.
-
-ترخيص MIT - يمكنك الاستخدام والتعديل بحرية.
-
-### 🐛 Bug Reports / الإبلاغ عن الأخطاء
-
-Found a bug? Please open an issue with:
-- GitHydra version / إصدار GitHydra
-- Python version / إصدار Python
-- Error message / رسالة الخطأ
-- Steps to reproduce / خطوات إعادة الإنتاج
+- المشاكل والاقتراحات: [GitHub Issues](https://github.com/Alqudimi/GitHydra/issues)
+- الثغرات الأمنية: راجع [SECURITY.md](SECURITY.md) (إبلاغ خاص فقط)
+- الترخيص: [MIT](LICENSE) — © **Abdulaziz Mohammed Alqudimi** (abodx1234freey@gmail.com)
 
 ---
 
 <div align="center">
 
-**Made with ❤️ by Abdulaziz Alqudimi**
+**Made with 🔥 by [Abdulaziz Mohammed Alqudimi](https://github.com/Alqudimi)**
 
-**صُنع بـ ❤️ من عبدالعزيز القديمي**
-
-[GitHub](https://github.com/Alqudimi/GitHydra) | [Email](mailto:eng7mi@gmail.com)
+⭐ If GitHydra helps you, consider starring the repository!
 
 </div>

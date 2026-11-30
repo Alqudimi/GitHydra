@@ -3,7 +3,7 @@
 import click
 from datetime import datetime, timedelta
 from collections import defaultdict
-from githydra.src.ui.console import console, print_success, print_error, print_info, create_table, create_panel
+from githydra.src.ui.console import console, print_error, print_info, create_table, create_panel
 from githydra.src.utils.git_helper import get_repo
 from githydra.src.logger import log_command
 

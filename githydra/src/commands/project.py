@@ -6,9 +6,9 @@ import json
 from pathlib import Path
 from datetime import datetime
 from githydra.src.ui.console import (
-    console, print_success, print_error, print_warning, print_info,
+    console, print_success, print_error, print_info,
     create_professional_table, create_panel, ICONS, print_section_header,
-    create_colorful_list, print_animated_notification
+    print_animated_notification
 )
 from githydra.src.utils.git_helper import get_repo
 from githydra.src.logger import log_command

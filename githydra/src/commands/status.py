@@ -1,7 +1,7 @@
 """Status command"""
 
 import click
-from githydra.src.ui.console import console, print_info, print_success, create_table, create_panel
+from githydra.src.ui.console import console, create_panel
 from githydra.src.utils.git_helper import get_repo, get_modified_files, get_untracked_files, get_staged_files
 from githydra.src.logger import log_command
 
@@ -16,7 +16,8 @@ def status_cmd(short):
     try:
         try:
             current_branch = repo.active_branch.name
-        except:
+        except (TypeError, ValueError):
+            # Unborn HEAD (no commits yet) or detached HEAD
             current_branch = 'main (no commits yet)'
         
         staged = get_staged_files(repo)

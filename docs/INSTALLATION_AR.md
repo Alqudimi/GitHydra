@@ -254,14 +254,38 @@ githydra interactive
 ## الدعم
 
 للحصول على المساعدة في التثبيت:
-- **البريد الإلكتروني:** eng7mi@gmail.com
+- **البريد الإلكتروني:** abodx1234freey@gmail.com
 - **GitHub Issues:** https://github.com/Alqudimi/GitHydra/issues
 - **المستودع:** https://github.com/Alqudimi/GitHydra
 
 ## المطور
 
 **الاسم:** عبدالعزيز القديمي  
-**البريد الإلكتروني:** eng7mi@gmail.com  
+**البريد الإلكتروني:** abodx1234freey@gmail.com  
 **GitHub:** https://github.com/Alqudimi/GitHydra
 
 </div>
+
+---
+
+## الإضافات الاختيارية (3.2.0)
+
+الحزمة الأساسية خفيفة عمدًا، وكل إضافة تُثبَّت عند الحاجة فقط:
+
+```bash
+pip install githydra[web]    # لوحة الويب (Flask) — githydra web
+pip install githydra[ai]     # ميزات الذكاء الاصطناعي (google-genai)
+pip install githydra[dev]    # أدوات التطوير: pytest, ruff, build, twine
+pip install githydra[web,ai] # تُركّب حسب حاجتك
+```
+
+> **تنبيه مهم:** قبل الإصدار 3.2.0 كان أمر `web` يفشل دائمًا عند التثبيت من
+> PyPI لأن لوحة الويب لم تكن تُشحن مع الحزمة، وكانت التبعية الخاطئة
+> (`google-generativeai` بدل `google-genai`) تعطّل التكامل الذكي. عولجا في 3.2.0.
+
+بعد التثبيت تحقق دائمًا بـ:
+
+```bash
+githydra --version
+githydra doctor    # يعرض حالة كل الإضافات في الجدول
+```

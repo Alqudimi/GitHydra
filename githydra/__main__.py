@@ -4,18 +4,18 @@ GitHydra - A comprehensive Git automation tool with beautiful terminal UI
 """
 
 import click
-import sys
-from githydra.src.ui.console import console
+from githydra import __version__
 from githydra.src.commands import (init, status, branch, commit, remote, log, stage, 
                           config, alias, sync, interactive, repair, stash, 
                           tag, reset, diff, submodule, worktree, reflog, bisect,
                           blame, archive, clean, notes, patch, statistics,
                           conflicts, rebase, bundle, compare, cloud, project, team, template,
                           analytics, ai_tools, web)
+from githydra.src.commands import doctor, changelog, ignore
 from githydra.src.logger import setup_logging
 
 @click.group(invoke_without_command=True)
-@click.version_option(version='3.0.0', prog_name='GitHydra')
+@click.version_option(version=__version__, prog_name='GitHydra')
 @click.pass_context
 def cli(ctx):
     """
@@ -72,6 +72,9 @@ cli.add_command(team.team_cmd)
 cli.add_command(analytics.analytics)
 cli.add_command(ai_tools.ai)
 cli.add_command(web.web_cmd)
+cli.add_command(doctor.doctor_cmd)
+cli.add_command(changelog.changelog_cmd)
+cli.add_command(ignore.ignore_cmd)
 
 if __name__ == '__main__':
     cli()

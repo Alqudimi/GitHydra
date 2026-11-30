@@ -8,10 +8,20 @@
 
 ### Method 1: Using pip (Recommended / موصى به)
 ```bash
-pip install -e .
+pip install githydra          # from PyPI
+# extras / إضافات اختيارية:
+pip install githydra[web]     # web dashboard / لوحة الويب
+pip install githydra[ai]      # AI features / ميزات الذكاء الاصطناعي
 ```
 
-### Method 2: Using installation scripts / باستخدام نصوص التثبيت
+### Method 2: From source / من المصدر
+```bash
+git clone https://github.com/Alqudimi/GitHydra.git
+cd GitHydra
+pip install -e ".[dev,web,ai]"
+```
+
+### Method 3: Using installation scripts / باستخدام نصوص التثبيت
 
 **Linux/Mac:**
 ```bash
@@ -21,6 +31,12 @@ pip install -e .
 **Windows:**
 ```batch
 install.bat
+```
+
+### First check after install / أول فحص بعد التثبيت
+```bash
+githydra --version
+githydra doctor               # full health check / فحص صحة شامل
 ```
 
 ---
@@ -66,6 +82,15 @@ githydra submodule add <url>       # Add submodule / إضافة وحدة فرع�
 githydra worktree add <path>       # Create worktree / إنشاء شجرة عمل
 githydra archive create --format zip  # Create archive / إنشاء أرشيف
 githydra compare branches main dev # Compare branches / مقارنة الفروع
+```
+
+#### New in 3.2.0 / الجديد في 3.2.0
+```bash
+githydra doctor                    # Health check / فحص صحة شامل
+githydra changelog generate        # Generate CHANGELOG.md / توليد سجل التغييرات
+githydra ignore template python     # Ready .gitignore / ملف .gitignore جاهز
+githydra ignore add "*.log" build/ # Add entries / إضافة إدخالات
+githydra web                       # Web dashboard / لوحة الويب (يحتاج [web])
 ```
 
 ---
@@ -141,14 +166,14 @@ githydra bisect good <commit>      # Mark known good commit
 ## Developer / المطور
 
 **Name / الاسم:** Abdulaziz Alqudimi  
-**Email / البريد الإلكتروني:** eng7mi@gmail.com  
+**Email / البريد الإلكتروني:** abodx1234freey@gmail.com  
 **Repository / المستودع:** https://github.com/Alqudimi/GitHydra
 
 ## Support / الدعم
 
 Need help? Contact us! / تحتاج مساعدة؟ تواصل معنا!
 
-- **Email / البريد الإلكتروني:** eng7mi@gmail.com
+- **Email / البريد الإلكتروني:** abodx1234freey@gmail.com
 - **GitHub Issues:** https://github.com/Alqudimi/GitHydra/issues
 
 ---

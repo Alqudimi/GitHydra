@@ -1,7 +1,6 @@
 """Git helper utilities using GitPython - Enhanced with comprehensive error handling"""
 
 import git
-from pathlib import Path
 from typing import Optional, List, Tuple
 from githydra.src.ui.console import print_error, print_warning, console
 
