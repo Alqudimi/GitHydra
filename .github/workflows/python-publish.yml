@@ -37,16 +37,9 @@ jobs:
           GITHUB_REF: ${{ github.ref }}
         run: |
           set -e
-          TAG=${GITHUB_REF#refs/tags/}
+          TAG="${GITHUB_REF#refs/tags/}"
           echo "Detected tag: $TAG"
-          PKG_VER=$(python - <<'PY'
-import re, pathlib
-p = pathlib.Path("githydra") / "__init__.py"
-s = p.read_text(encoding="utf-8")
-m = re.search(r"__version__\s*=\s*['\"]([^'\"]+)['\"]", s)
-print(m.group(1) if m else "")
-PY
-)
+          PKG_VER=$(grep -oP '(?<=__version__ = ")[^"]+' githydra/__init__.py)
           echo "Package version: $PKG_VER"
           if [ "$TAG" != "v$PKG_VER" ]; then
             echo "Tag and package version mismatch: tag=$TAG vs package=$PKG_VER"

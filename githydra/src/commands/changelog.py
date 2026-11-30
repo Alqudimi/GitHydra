@@ -57,6 +57,10 @@ def build_marklog(repo, limit, include_all):
         except (IndexError, TypeError):
             last_tag = None
 
+    # Unborn HEAD (fresh `git init`, no commits yet): nothing to build from
+    if not repo.head.is_valid():
+        return None, 0, last_tag
+
     kwargs = {"max_count": limit}
     if last_tag is not None:
         commits = repo.iter_commits(f"{last_tag.name}..HEAD", **kwargs)

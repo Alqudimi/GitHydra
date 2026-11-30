@@ -6,6 +6,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 You can also generate a fresh changelog from your own commit history at any
 time with `githydra changelog generate`.
 
+## [3.2.1] - 2026-11-30
+
+### Fixed
+
+- `githydra changelog generate` no longer dumps a raw GitPython error on a
+  freshly initialized repository (unborn HEAD) — it now prints a clean
+  "No commits found" message.
+- **CI**: the test matrix now runs on `ubuntu-24.04`, because `ubuntu-latest`
+  (26.04) no longer provides Python 3.9.
+- **CI**: tests work on Python 3.9/3.10 again (`tomli` added for Python < 3.11).
+- **Publish workflow**: `python-publish.yml` was invalid YAML from the start
+  (zero-indentation heredoc lines inside a block scalar) — the workflow could
+  never run and every tag push failed with zero jobs. Rewritten with a
+  grep-based version check and validated.
+
 ## [3.2.0] - 2026-11-30
 
 ### Added

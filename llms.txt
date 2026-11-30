@@ -12,7 +12,7 @@
 - Repo: https://github.com/Alqudimi/GitHydra
 - PyPI: https://pypi.org/project/githydra/
 - License: MIT — © Abdulaziz Mohammed Alqudimi
-- Current version: 3.2.0
+- Current version: 3.2.1
 
 ## Entry point
 

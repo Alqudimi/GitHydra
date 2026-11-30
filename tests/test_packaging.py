@@ -7,7 +7,10 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 def _pyproject():
-    import tomllib
+    try:
+        import tomllib
+    except ImportError:  # Python < 3.11 (tomli comes with the dev extra)
+        import tomli as tomllib
     with open(ROOT / "pyproject.toml", "rb") as fh:
         return tomllib.load(fh)
 
@@ -17,7 +20,7 @@ def test_pyproject_version_matches_package():
     data = _pyproject()
     # version is dynamic; assert it is declared as such and the attr resolves
     assert "version" in data["project"]["dynamic"]
-    assert __version__ == "3.2.0"
+    assert __version__ == "3.2.1"
 
 
 def test_author_metadata_is_current():

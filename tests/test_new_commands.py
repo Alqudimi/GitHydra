@@ -82,6 +82,23 @@ def test_changelog_empty_repo_fails(tmp_path, runner, monkeypatch):
     assert "Not a git repository" in result.output
 
 
+def test_changelog_repo_without_commits_is_friendly(tmp_path, runner, monkeypatch):
+    """Regression: a fresh `git init` repo (unborn HEAD) must not dump a
+    raw GitPython traceback (fixed in 3.2.1)."""
+    fresh = tmp_path / "fresh"
+    fresh.mkdir()
+    subprocess.run(
+        ["git", "init", "-q", "-b", "main", "."],
+        cwd=fresh, check=True, capture_output=True,
+    )
+    monkeypatch.chdir(fresh)
+    from githydra.__main__ import cli
+    result = runner.invoke(cli, ["changelog", "generate"])
+    assert result.exit_code == 1
+    assert "No commits found" in result.output
+    assert "bad revision" not in result.output
+
+
 # ------------------------------------------------------------------ ignore ---
 
 def test_ignore_template_creates_gitignore(invoke, git_repo):
