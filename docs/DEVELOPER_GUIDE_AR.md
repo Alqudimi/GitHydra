@@ -416,22 +416,24 @@ cd test-repo
 githydra status
 ```
 
-### اختبار آلي (مستقبلي)
+### اختبار آلي
 
-```python
-# tests/test_commands.py
-import pytest
-from src.commands import init, status
+المشروع الآن يحتوي على وحدة اختبارات حقيقية تغطي وحدة `githydra/src/utils/git_helper.py` بالكامل عبر مستودعات Git مؤقتة حقيقية (دون Mocking لداخلية Git).
 
-def test_init_creates_repo(tmp_path):
-    repo_path = tmp_path / "test-repo"
-    init.initialize_repo(str(repo_path))
-    assert (repo_path / ".git").exists()
+```bash
+# تثبيت أدوات الاختبار
+pip install pytest
 
-def test_status_shows_clean(test_repo):
-    result = status.get_status(test_repo)
-    assert result.is_clean == True
+# تشغيل وحدة اختبارات git_helper
+pytest tests/test_git_helper.py -v
+
+# تشغيل كل الاختبارات مع قياس التغطية
+pytest tests/ --cov=githydra
 ```
+
+**ما تغطيه الاختبارات الحالية** (`tests/test_git_helper.py`): كشف المستودع والتحقق منه (`get_repo` و `is_git_repo`)، حالات الملفات الثلاث (المعدلة غير المسرحية، المسرحية، غير المتتبعة)، قوائم الفروع مع مؤشر الفرع الحالي، الريموتات مع روابطها، سجل الالتزامات (شكل السجل، `max_count`، المستودع الفارغ)، العملية الآمنة `safe_git_operation` (نجاح / فشل Git / خطأ صلاحيات / OSError / خطأ عام)، وقواعد التحقق من أسماء الفروع ورسائل الالتزام (بما فيها الحروف الممنوعة وحواف الإدخال).
+
+يمكن البناء على هذا الأساس لإضافة اختبارات لأوامر CLI الأخرى لاحقًا.
 
 ## المساهمة
 
