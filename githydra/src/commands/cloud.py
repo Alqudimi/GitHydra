@@ -1,8 +1,10 @@
 """Cloud Integration Commands - GitHub, GitLab, and Cloud Backup"""
 
+import os
+from pathlib import Path
+
 import click
 import questionary
-from pathlib import Path
 from githydra.src.ui.console import (
     console, print_success, print_error, print_info,
     create_professional_table, create_panel, ICONS, print_section_header,
@@ -21,6 +23,20 @@ except ImportError:
 def cloud_cmd():
     """Cloud integration commands for GitHub, GitLab, and backups"""
     pass
+
+def save_github_token(token: str) -> Path:
+    """Persist a GitHub token so only the current user can read it."""
+    config_dir = Path.home() / '.githydra'
+    config_dir.mkdir(mode=0o700, exist_ok=True)
+    config_dir.chmod(0o700)
+
+    token_path = config_dir / 'github_token'
+    flags = os.O_WRONLY | os.O_CREAT | os.O_TRUNC
+    with os.fdopen(os.open(token_path, flags, 0o600), 'w') as token_file:
+        token_file.write(token)
+    token_path.chmod(0o600)
+    return token_path
+
 
 @cloud_cmd.command('connect-github')
 @click.option('--token', '-t', help='GitHub personal access token')
@@ -47,11 +63,7 @@ def connect_github(token):
             g = Github(token)
             user = g.get_user()
             
-            config_dir = Path.home() / '.githydra'
-            config_dir.mkdir(exist_ok=True)
-            
-            with open(config_dir / 'github_token', 'w') as f:
-                f.write(token)
+            save_github_token(token)
             
             info_data = {
                 'Username': user.login,
