@@ -65,7 +65,7 @@ dependencies = [
     "pyyaml>=6.0",
     "questionary>=2.0.0",
     "rich>=13.7.0",
-    "pygithub>=2.8.0",
+    "pygithub>=2.10.0",
     "tqdm>=4.65.0",
 ]
 
